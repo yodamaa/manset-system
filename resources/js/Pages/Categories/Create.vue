@@ -1,0 +1,106 @@
+<template>
+  <AuthenticatedLayout>
+    <template #header>
+      <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+        Tambah Kategori Aset
+      </h2>
+    </template>
+
+    <div class="py-12">
+      <div class="max-w-2xl mx-auto sm:px-6 lg:px-8">
+        <div class="bg-white p-6 rounded-lg shadow">
+          <form @submit.prevent="submitForm">
+            <!-- Kode Kategori -->
+            <div class="mb-4">
+              <label class="block text-sm font-medium text-gray-700">Kode Kategori *</label>
+              <input
+                v-model="form.category_code"
+                type="text"
+                required
+                class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+                placeholder="Contoh: COMP, FURN, ELC"
+              />
+              <span v-if="errors.category_code" class="text-sm text-red-600">{{ errors.category_code }}</span>
+            </div>
+
+            <!-- Nama Kategori -->
+            <div class="mb-4">
+              <label class="block text-sm font-medium text-gray-700">Nama Kategori *</label>
+              <input
+                v-model="form.name"
+                type="text"
+                required
+                class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+                placeholder="Contoh: Komputer, Furnitur"
+              />
+              <span v-if="errors.name" class="text-sm text-red-600">{{ errors.name }}</span>
+            </div>
+
+            <!-- Depreciation Rate -->
+            <div class="mb-4">
+              <label class="block text-sm font-medium text-gray-700">Depreciation Rate (%) *</label>
+              <input
+                v-model="form.depreciation_rate"
+                type="number"
+                step="0.01"
+                required
+                class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+                placeholder="Contoh: 20.00"
+              />
+              <span v-if="errors.depreciation_rate" class="text-sm text-red-600">{{ errors.depreciation_rate }}</span>
+            </div>
+
+            <!-- Deskripsi -->
+            <div class="mb-4">
+              <label class="block text-sm font-medium text-gray-700">Deskripsi</label>
+              <textarea
+                v-model="form.description"
+                rows="3"
+                class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+                placeholder="Deskripsi kategori..."
+              ></textarea>
+              <span v-if="errors.description" class="text-sm text-red-600">{{ errors.description }}</span>
+            </div>
+
+            <!-- Actions -->
+            <div class="flex justify-end gap-2">
+              <Link
+                :href="route('categories.index')"
+                class="px-4 py-2 border border-gray-300 rounded-md text-gray-700 hover:bg-gray-50"
+              >
+                Batal
+              </Link>
+              <button
+                type="submit"
+                :disabled="form.processing"
+                class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 disabled:opacity-50"
+              >
+                Simpan
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </AuthenticatedLayout>
+</template>
+
+<script setup>
+import { useForm, Link } from '@inertiajs/vue3';
+import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
+
+const props = defineProps({
+  errors: Object,
+});
+
+const form = useForm({
+  category_code: '',
+  name: '',
+  depreciation_rate: 0,
+  description: '',
+});
+
+const submitForm = () => {
+  form.post(route('categories.store'));
+};
+</script>
