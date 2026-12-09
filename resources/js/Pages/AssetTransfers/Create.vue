@@ -7,9 +7,9 @@
       </h2>
     </template>
 
-    <div class="py-12">
+    <div class="py-6">
       <div class="max-w-xl mx-auto sm:px-6 lg:px-8">
-        <div class="bg-white p-6 rounded-lg shadow">
+        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
           <form @submit.prevent="submitForm">
             <div class="mb-4">
               <label class="block text-sm font-medium text-gray-700">Aset *</label>

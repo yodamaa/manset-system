@@ -4,9 +4,9 @@
     <template #header>
       <h2 class="font-semibold text-xl text-gray-800 leading-tight">Edit Vendor</h2>
     </template>
-    <div class="py-12">
+    <div class="py-6">
       <div class="max-w-xl mx-auto sm:px-6 lg:px-8">
-        <div class="bg-white p-6 rounded-lg shadow">
+        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
           <form @submit.prevent="form.patch(route('vendors.update', vendor.id))">
             <div class="mb-4"><label class="block text-sm font-medium text-gray-700">Kode *</label><input v-model="form.code" required class="mt-1 block w-full rounded-md border-gray-300" /></div>
             <div class="mb-4"><label class="block text-sm font-medium text-gray-700">Nama *</label><input v-model="form.name" required class="mt-1 block w-full rounded-md border-gray-300" /></div>

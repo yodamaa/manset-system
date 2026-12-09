@@ -5,36 +5,36 @@
       <h2 class="font-semibold text-xl text-gray-800 leading-tight">Manajemen Aset</h2>
     </template>
 
-    <div class="py-12">
-      <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-        <div v-if="$page.props.flash?.success" class="mb-4 p-4 bg-green-100 border border-green-400 text-green-700 rounded">
+    <div class="py-6">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div v-if="$page.props.flash?.success" class="mb-4 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">
           {{ $page.props.flash.success }}
         </div>
 
         <div class="mb-6 flex justify-between items-center">
-          <h3 class="text-lg font-semibold text-gray-900">Daftar Aset</h3>
-          <Link :href="route('assets.create')" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">+ Tambah Aset</Link>
+          <h3 class="text-base font-semibold text-slate-800">Daftar Aset</h3>
+          <Link :href="route('assets.create')" class="inline-flex items-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-blue-700 transition">+ Tambah Aset</Link>
         </div>
 
-        <div class="mb-4 bg-white p-4 rounded-lg shadow">
+        <div class="mb-4 bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
           <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
-            <input v-model="filterForm.search" @input="applyFilters" type="text" placeholder="Cari kode/nama/serial..." class="rounded-md border-gray-300 shadow-sm" />
-            <select v-model="filterForm.category_id" @change="applyFilters" class="rounded-md border-gray-300 shadow-sm">
+            <input v-model="filterForm.search" @input="applyFilters" type="text" placeholder="Cari kode/nama/serial..." class="rounded-lg border-slate-300 text-sm shadow-sm focus:border-blue-500 focus:ring-blue-500" />
+            <select v-model="filterForm.category_id" @change="applyFilters" class="rounded-lg border-slate-300 text-sm shadow-sm focus:border-blue-500 focus:ring-blue-500">
               <option value="">Semua Kategori</option>
               <option v-for="cat in categories" :key="cat.id" :value="cat.id">{{ cat.name }}</option>
             </select>
-            <select v-model="filterForm.location_id" @change="applyFilters" class="rounded-md border-gray-300 shadow-sm">
+            <select v-model="filterForm.location_id" @change="applyFilters" class="rounded-lg border-slate-300 text-sm shadow-sm focus:border-blue-500 focus:ring-blue-500">
               <option value="">Semua Lokasi</option>
               <option v-for="loc in locations" :key="loc.id" :value="loc.id">{{ loc.name }}</option>
             </select>
-            <select v-model="filterForm.status" @change="applyFilters" class="rounded-md border-gray-300 shadow-sm">
+            <select v-model="filterForm.status" @change="applyFilters" class="rounded-lg border-slate-300 text-sm shadow-sm focus:border-blue-500 focus:ring-blue-500">
               <option value="">Semua Status</option>
               <option value="available">Available</option>
               <option value="assigned">Assigned</option>
               <option value="under_maintenance">Under Maintenance</option>
               <option value="retired">Retired</option>
             </select>
-            <select v-model="filterForm.condition" @change="applyFilters" class="rounded-md border-gray-300 shadow-sm">
+            <select v-model="filterForm.condition" @change="applyFilters" class="rounded-lg border-slate-300 text-sm shadow-sm focus:border-blue-500 focus:ring-blue-500">
               <option value="">Semua Kondisi</option>
               <option value="new">New</option>
               <option value="good">Good</option>
@@ -45,46 +45,48 @@
           </div>
         </div>
 
-        <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
+        <div class="bg-white overflow-hidden shadow-sm rounded-xl border border-slate-200">
           <div v-if="assets.data.length > 0" class="overflow-x-auto">
-            <table class="w-full text-sm text-left text-gray-500">
-              <thead class="text-xs text-gray-700 uppercase bg-gray-50">
+            <table class="min-w-full divide-y divide-slate-200 text-sm">
+              <thead class="bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-600">
                 <tr>
-                  <th class="px-6 py-3">Kode</th>
-                  <th class="px-6 py-3">Nama</th>
-                  <th class="px-6 py-3">Kategori</th>
-                  <th class="px-6 py-3">Lokasi</th>
-                  <th class="px-6 py-3">Status</th>
-                  <th class="px-6 py-3">Kondisi</th>
-                  <th class="px-6 py-3">Aksi</th>
+                  <th class="px-5 py-3.5 text-left">Kode</th>
+                  <th class="px-5 py-3.5 text-left">Nama</th>
+                  <th class="px-5 py-3.5 text-left">Kategori</th>
+                  <th class="px-5 py-3.5 text-left">Lokasi</th>
+                  <th class="px-5 py-3.5 text-left">Status</th>
+                  <th class="px-5 py-3.5 text-left">Kondisi</th>
+                  <th class="px-5 py-3.5 text-left">Aksi</th>
                 </tr>
               </thead>
               <tbody>
-                <tr v-for="asset in assets.data" :key="asset.id" class="border-b hover:bg-gray-50">
-                  <td class="px-6 py-4 font-medium text-gray-900">{{ asset.asset_code }}</td>
-                  <td class="px-6 py-4">{{ asset.name }}</td>
-                  <td class="px-6 py-4">{{ asset.category?.name || '-' }}</td>
-                  <td class="px-6 py-4">{{ asset.location?.name || '-' }}</td>
-                  <td class="px-6 py-4">
+                <tr v-for="asset in assets.data" :key="asset.id" class="border-b border-slate-100 hover:bg-slate-50/70 transition-colors">
+                  <td class="px-5 py-3.5 font-medium text-slate-900 whitespace-nowrap">{{ asset.asset_code }}</td>
+                  <td class="px-5 py-3.5 text-slate-600 whitespace-nowrap">{{ asset.name }}</td>
+                  <td class="px-5 py-3.5 text-slate-600 whitespace-nowrap">{{ asset.category?.name || '-' }}</td>
+                  <td class="px-5 py-3.5 text-slate-600 whitespace-nowrap">{{ asset.location?.name || '-' }}</td>
+                  <td class="px-5 py-3.5 text-slate-600 whitespace-nowrap">
                     <span :class="statusClass(asset.status)">{{ asset.status }}</span>
                   </td>
-                  <td class="px-6 py-4">{{ asset.condition }}</td>
-                  <td class="px-6 py-4 flex gap-2">
-                    <Link :href="route('assets.show', asset.id)" class="text-green-600 hover:text-green-900">Detail</Link>
-                    <Link :href="route('assets.edit', asset.id)" class="text-blue-600 hover:text-blue-900">Edit</Link>
-                    <button @click="deleteItem(asset.id)" class="text-red-600 hover:text-red-900">Hapus</button>
+                  <td class="px-5 py-3.5 text-slate-600 whitespace-nowrap">{{ asset.condition }}</td>
+                  <td class="px-5 py-3.5 whitespace-nowrap">
+                    <div class="flex items-center gap-1.5">
+                    <Link :href="route('assets.show', asset.id)" class="inline-flex items-center rounded-md px-2 py-1 text-xs font-medium text-emerald-700 hover:bg-emerald-50">Detail</Link>
+                    <Link :href="route('assets.edit', asset.id)" class="inline-flex items-center rounded-md px-2 py-1 text-xs font-medium text-blue-700 hover:bg-blue-50">Edit</Link>
+                    <button @click="deleteItem(asset.id)" class="inline-flex items-center rounded-md px-2 py-1 text-xs font-medium text-rose-700 hover:bg-rose-50">Hapus</button>
+                    </div>
                   </td>
                 </tr>
               </tbody>
             </table>
           </div>
-          <div v-else class="p-6 text-center text-gray-500">Tidak ada aset.</div>
+          <div v-else class="px-6 py-12 text-center text-sm text-slate-500">Tidak ada aset.</div>
         </div>
 
         <div v-if="assets.links && assets.links.length > 3" class="mt-4 flex justify-center gap-2">
           <template v-for="link in assets.links" :key="link.label">
-            <Link v-if="link.url" :href="link.url" preserve-state :class="['px-3 py-2 text-sm border rounded', link.active ? 'bg-blue-600 text-white border-blue-600' : 'bg-white text-gray-700 border-gray-300 hover:bg-gray-50']" v-html="link.label" />
-            <span v-else :class="['px-3 py-2 text-sm border rounded text-gray-400', link.active ? 'bg-blue-600 text-white border-blue-600' : 'bg-white']" v-html="link.label" />
+            <Link v-if="link.url" :href="link.url" preserve-state :class="['px-3 py-2 text-sm border rounded-lg', link.active ? 'bg-blue-600 text-white border-blue-600' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50']" v-html="link.label" />
+            <span v-else :class="['px-3 py-2 text-sm border rounded-lg text-slate-400', link.active ? 'bg-blue-600 text-white border-blue-600' : 'bg-white border-slate-200']" v-html="link.label" />
           </template>
         </div>
       </div>
@@ -124,11 +126,11 @@ const deleteItem = (id) => {
 
 const statusClass = (status) => {
   const classes = {
-    available: 'px-2 py-1 text-xs rounded bg-green-100 text-green-800',
-    assigned: 'px-2 py-1 text-xs rounded bg-blue-100 text-blue-800',
-    under_maintenance: 'px-2 py-1 text-xs rounded bg-yellow-100 text-yellow-800',
-    retired: 'px-2 py-1 text-xs rounded bg-gray-100 text-gray-800',
+    available: 'inline-flex rounded-full px-2.5 py-1 text-xs font-medium bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-600/20',
+    assigned: 'inline-flex rounded-full px-2.5 py-1 text-xs font-medium bg-blue-50 text-blue-700 ring-1 ring-inset ring-blue-600/20',
+    under_maintenance: 'inline-flex rounded-full px-2.5 py-1 text-xs font-medium bg-amber-50 text-amber-700 ring-1 ring-inset ring-amber-600/20',
+    retired: 'inline-flex rounded-full px-2.5 py-1 text-xs font-medium bg-slate-100 text-slate-700 ring-1 ring-inset ring-slate-500/20',
   };
-  return classes[status] || 'px-2 py-1 text-xs rounded bg-gray-100 text-gray-800';
+  return classes[status] || 'inline-flex rounded-full px-2.5 py-1 text-xs font-medium bg-slate-100 text-slate-700 ring-1 ring-inset ring-slate-500/20';
 };
 </script>

@@ -4,9 +4,9 @@
     <template #header>
       <h2 class="font-semibold text-xl text-gray-800 leading-tight">Buat Request Pengadaan</h2>
     </template>
-    <div class="py-12">
+    <div class="py-6">
       <div class="max-w-xl mx-auto sm:px-6 lg:px-8">
-        <div class="bg-white p-6 rounded-lg shadow">
+        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
           <form @submit.prevent="form.post(route('procurement-requests.store'))">
             <div class="mb-4"><label class="block text-sm font-medium text-gray-700">No. Request *</label><input v-model="form.request_number" readonly class="mt-1 block w-full rounded-md border-gray-300" value="REQ-" /></div>
             <div class="grid grid-cols-2 gap-4 mb-4">

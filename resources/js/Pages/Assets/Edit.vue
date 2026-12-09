@@ -5,9 +5,9 @@
       <h2 class="font-semibold text-xl text-gray-800 leading-tight">Ubah Aset: {{ asset.asset_code }}</h2>
     </template>
 
-    <div class="py-12">
+    <div class="py-6">
       <div class="max-w-4xl mx-auto sm:px-6 lg:px-8">
-        <div class="bg-white p-6 rounded-lg shadow">
+        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
           <form @submit.prevent="submitForm" enctype="multipart/form-data">
             <!-- Basic Info -->
             <div class="mb-6">
@@ -46,10 +46,10 @@
             <div class="mb-6">
               <h3 class="text-lg font-semibold mb-4">Detail Aset</h3>
               <div class="grid grid-cols-2 gap-4">
-                <input v-model="form.brand_manufacturer" type="text" placeholder="Brand/Pabrikan" class="rounded-md border-gray-300 shadow-sm" />
-                <input v-model="form.model_type" type="text" placeholder="Model/Tipe" class="rounded-md border-gray-300 shadow-sm" />
-                <input v-model="form.serial_number" type="text" placeholder="Nomor Seri" class="rounded-md border-gray-300 shadow-sm" />
-                <input v-model="form.supplier" type="text" placeholder="Supplier" class="rounded-md border-gray-300 shadow-sm" />
+                <input v-model="form.brand_manufacturer" type="text" placeholder="Brand/Pabrikan" class="rounded-lg border-slate-300 text-sm shadow-sm focus:border-blue-500 focus:ring-blue-500" />
+                <input v-model="form.model_type" type="text" placeholder="Model/Tipe" class="rounded-lg border-slate-300 text-sm shadow-sm focus:border-blue-500 focus:ring-blue-500" />
+                <input v-model="form.serial_number" type="text" placeholder="Nomor Seri" class="rounded-lg border-slate-300 text-sm shadow-sm focus:border-blue-500 focus:ring-blue-500" />
+                <input v-model="form.supplier" type="text" placeholder="Supplier" class="rounded-lg border-slate-300 text-sm shadow-sm focus:border-blue-500 focus:ring-blue-500" />
               </div>
             </div>
 
@@ -57,10 +57,10 @@
             <div class="mb-6">
               <h3 class="text-lg font-semibold mb-4">Pembelian & Garansi</h3>
               <div class="grid grid-cols-2 gap-4">
-                <input v-model="form.purchase_date" type="date" class="rounded-md border-gray-300 shadow-sm" />
-                <input v-model="form.purchase_price" type="number" class="rounded-md border-gray-300 shadow-sm" />
-                <input v-model="form.warranty_period" type="number" placeholder="Masa Garansi (bulan)" class="rounded-md border-gray-300 shadow-sm" />
-                <input v-model="form.warranty_expiry_date" type="date" class="rounded-md border-gray-300 shadow-sm" />
+                <input v-model="form.purchase_date" type="date" class="rounded-lg border-slate-300 text-sm shadow-sm focus:border-blue-500 focus:ring-blue-500" />
+                <input v-model="form.purchase_price" type="number" class="rounded-lg border-slate-300 text-sm shadow-sm focus:border-blue-500 focus:ring-blue-500" />
+                <input v-model="form.warranty_period" type="number" placeholder="Masa Garansi (bulan)" class="rounded-lg border-slate-300 text-sm shadow-sm focus:border-blue-500 focus:ring-blue-500" />
+                <input v-model="form.warranty_expiry_date" type="date" class="rounded-lg border-slate-300 text-sm shadow-sm focus:border-blue-500 focus:ring-blue-500" />
               </div>
             </div>
 

@@ -5,9 +5,9 @@
       <h2 class="font-semibold text-xl text-gray-800 leading-tight">Edit Jadwal Maintenance</h2>
     </template>
 
-    <div class="py-12">
+    <div class="py-6">
       <div class="max-w-2xl mx-auto sm:px-6 lg:px-8">
-        <div class="bg-white p-6 rounded-lg shadow">
+        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
           <form @submit.prevent="submitForm">
             <div class="mb-4">
               <label class="block text-sm font-medium text-gray-700">Aset</label>

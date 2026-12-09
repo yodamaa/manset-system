@@ -13,8 +13,8 @@
       </div>
     </template>
 
-    <div class="py-12">
-      <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
+    <div class="py-6">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         <!-- Main Details -->
         <div class="bg-white p-6 rounded-lg shadow grid grid-cols-1 md:grid-cols-2 gap-6">
           <div>
@@ -45,7 +45,7 @@
         </div>
 
         <!-- Description -->
-        <div v-if="asset.description" class="bg-white p-6 rounded-lg shadow">
+        <div v-if="asset.description" class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
           <h3 class="text-lg font-semibold mb-2">Deskripsi</h3>
           <p class="text-gray-700 whitespace-pre-line">{{ asset.description }}</p>
         </div>
