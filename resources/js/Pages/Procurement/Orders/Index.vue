@@ -1,0 +1,16 @@
+<template>
+  <AuthenticatedLayout>
+    <h2 class="text-xl font-semibold text-gray-800">Purchase Order</h2>
+    <div class="py-12">
+      <div class="mx-auto max-w-7xl px-6 lg:px-8">
+        <div class="bg-white p-6 rounded-lg shadow">
+          <p class="text-center text-sm text-gray-500">Halaman purchase order akan segera dirilis.</p>
+        </div>
+      </div>
+    </div>
+  </AuthenticatedLayout>
+</template>
+
+<script setup>
+import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
+</script>
