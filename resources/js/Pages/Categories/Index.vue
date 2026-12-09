@@ -1,5 +1,6 @@
 <template>
   <AuthenticatedLayout>
+    <Head title="Manajemen Kategori" />
     <template #header>
       <h2 class="font-semibold text-xl text-gray-800 leading-tight">
         Manajemen Kategori
@@ -79,7 +80,7 @@
 </template>
 
 <script setup>
-import { Link } from '@inertiajs/vue3';
+import { Head, Link } from '@inertiajs/vue3';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import { usePage, router } from '@inertiajs/vue3';
 

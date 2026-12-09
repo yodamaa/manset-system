@@ -1,5 +1,6 @@
 <template>
   <AuthenticatedLayout>
+    <Head title="Manajemen Aset" />
     <template #header>
       <h2 class="font-semibold text-xl text-gray-800 leading-tight">Manajemen Aset</h2>
     </template>
@@ -92,7 +93,7 @@
 </template>
 
 <script setup>
-import { Link, router } from '@inertiajs/vue3';
+import { Head, Link, router } from '@inertiajs/vue3';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import { reactive } from 'vue';
 

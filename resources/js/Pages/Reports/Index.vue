@@ -1,5 +1,6 @@
 <template>
   <AuthenticatedLayout>
+    <Head title="Laporan" />
     <template #header>
       <h2 class="font-semibold text-xl text-gray-800 leading-tight">Laporan</h2>
     </template>
@@ -25,5 +26,5 @@
 </template>
 <script setup>
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
-import { Link } from '@inertiajs/vue3';
+import { Head, Link } from '@inertiajs/vue3';
 </script>

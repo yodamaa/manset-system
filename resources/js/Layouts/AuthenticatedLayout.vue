@@ -253,10 +253,8 @@ const closeMobile = () => {
 
                 <div class="flex flex-1 items-center justify-between gap-x-4 self-stretch lg:gap-x-6">
                     <div class="min-w-0 flex-1">
-                        <div class="truncate [&_h2]:text-base [&_h2]:font-semibold [&_h2]:text-slate-800 [&_h2]:leading-tight">
-                            <slot name="header">
-                                <span class="text-sm text-slate-500">Office Asset Management System</span>
-                            </slot>
+                        <div class="truncate text-sm font-medium text-slate-600">
+                            Office Asset Management System
                         </div>
                     </div>
                     <div class="flex items-center gap-x-4 lg:gap-x-6">
@@ -300,6 +298,14 @@ const closeMobile = () => {
 
             <!-- Page content -->
             <main class="py-6">
+                <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                    <div v-if="$slots.header" class="mb-2">
+                        <div class="[&_h2]:text-2xl [&_h2]:font-bold [&_h2]:tracking-tight [&_h2]:text-slate-900 [&_h2]:leading-tight">
+                            <slot name="header" />
+                        </div>
+                        <p class="mt-1 text-sm text-slate-500">Manajemen Aset Kantor</p>
+                    </div>
+                </div>
                 <slot />
             </main>
         </div>

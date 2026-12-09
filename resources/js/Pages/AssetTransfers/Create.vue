@@ -1,5 +1,6 @@
 <template>
   <AuthenticatedLayout>
+    <Head title="Buat Transfer Aset" />
     <template #header>
       <h2 class="font-semibold text-xl text-gray-800 leading-tight">
         Buat Transfer Aset
@@ -59,7 +60,7 @@
 </template>
 
 <script setup>
-import { useForm, Link } from '@inertiajs/vue3';
+import { Head, useForm, Link  } from '@inertiajs/vue3';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 
 const props = defineProps({

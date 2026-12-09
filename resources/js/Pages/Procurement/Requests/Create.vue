@@ -1,5 +1,6 @@
 <template>
   <AuthenticatedLayout>
+    <Head title="Buat Request Pengadaan" />
     <template #header>
       <h2 class="font-semibold text-xl text-gray-800 leading-tight">Buat Request Pengadaan</h2>
     </template>
@@ -30,7 +31,7 @@
   </AuthenticatedLayout>
 </template>
 <script setup>
-import { useForm, Link } from '@inertiajs/vue3';
+import { Head, useForm, Link  } from '@inertiajs/vue3';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 const props = defineProps({ categories: Array, departments: Array });
 const form = useForm({ request_number: 'REQ-', category_id: null, department_id: null, title: '', description: '', quantity: 1, unit_of_measure: 'pcs', estimated_unit_price: null, priority: 'medium', required_by: null, justification: '' });

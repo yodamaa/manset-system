@@ -1,5 +1,6 @@
 <template>
   <AuthenticatedLayout>
+    <Head title="Request Pengadaan" />
     <template #header>
       <h2 class="font-semibold text-xl text-gray-800 leading-tight">Request Pengadaan</h2>
     </template>
@@ -18,5 +19,5 @@
 </template>
 <script setup>
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
-import { Link } from '@inertiajs/vue3';
+import { Head, Link } from '@inertiajs/vue3';
 </script>

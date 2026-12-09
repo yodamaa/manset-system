@@ -1,5 +1,6 @@
 <template>
   <AuthenticatedLayout>
+    <Head :title="`Detail Aset: ${asset.asset_code} - ${asset.name}`" />
     <template #header>
       <div class="flex justify-between items-center">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
@@ -54,7 +55,7 @@
 </template>
 
 <script setup>
-import { Link } from '@inertiajs/vue3';
+import { Head, Link } from '@inertiajs/vue3';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 
 defineProps({ asset: Object });

@@ -1,5 +1,6 @@
 <template>
   <AuthenticatedLayout>
+    <Head title="Edit Vendor" />
     <template #header>
       <h2 class="font-semibold text-xl text-gray-800 leading-tight">Edit Vendor</h2>
     </template>
@@ -22,7 +23,7 @@
   </AuthenticatedLayout>
 </template>
 <script setup>
-import { useForm, Link } from '@inertiajs/vue3';
+import { Head, useForm, Link  } from '@inertiajs/vue3';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 const props = defineProps({ vendor: Object });
 const form = useForm({ code: props.vendor.code, name: props.vendor.name, type: props.vendor.type, contact_person: props.vendor.contact_person, phone: props.vendor.phone, email: props.vendor.email, website: props.vendor.website, address: props.vendor.address, tax_id: props.vendor.tax_id, notes: props.vendor.notes, status: props.vendor.status });

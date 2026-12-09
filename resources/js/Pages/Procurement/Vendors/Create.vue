@@ -1,5 +1,6 @@
 <template>
   <AuthenticatedLayout>
+    <Head title="Tambah Vendor" />
     <template #header>
       <h2 class="font-semibold text-xl text-gray-800 leading-tight">Tambah Vendor</h2>
     </template>
@@ -22,7 +23,7 @@
   </AuthenticatedLayout>
 </template>
 <script setup>
-import { useForm, Link } from '@inertiajs/vue3';
+import { Head, useForm, Link  } from '@inertiajs/vue3';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 const form = useForm({ code:'', name:'', type:'', contact_person:'', phone:'', email:'', website:'', address:'', tax_id:'', notes:'', status:'active' });
 </script>

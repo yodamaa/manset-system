@@ -1,5 +1,6 @@
 <template>
   <AuthenticatedLayout>
+    <Head title="Manajemen Lokasi" />
     <template #header>
       <h2 class="font-semibold text-xl text-gray-800 leading-tight">Manajemen Lokasi</h2>
     </template>
@@ -58,7 +59,7 @@
 </template>
 
 <script setup>
-import { Link, router } from '@inertiajs/vue3';
+import { Head, Link, router } from '@inertiajs/vue3';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 
 defineProps({ locations: Object });

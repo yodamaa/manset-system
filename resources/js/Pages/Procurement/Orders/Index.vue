@@ -1,5 +1,6 @@
 <template>
   <AuthenticatedLayout>
+    <Head title="Index" />
     <h2 class="text-xl font-semibold text-gray-800">Purchase Order</h2>
     <div class="py-12">
       <div class="mx-auto max-w-7xl px-6 lg:px-8">
@@ -12,5 +13,6 @@
 </template>
 
 <script setup>
+import { Head } from '@inertiajs/vue3';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 </script>
