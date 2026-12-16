@@ -32,18 +32,18 @@ class DepreciationController extends Controller
             if (!$asset->purchase_date || !$asset->category) continue;
 
             $purchaseDate = $asset->purchase_date;
-            $monthsElapsed = now()->diffInMonths($purchaseDate);
+            $monthsElapsed = max(0, (int) $purchaseDate->diffInMonths(now()));
             $depreciationRate = $asset->category->depreciation_rate ?? 20;
 
             // Straight line depreciation
-            $annualDepreciation = ($asset->initial_value - $asset->salvage_value) * ($depreciationRate / 100);
+            $annualDepreciation = ($asset->initial_value - ($asset->salvage_value ?? 0)) * ($depreciationRate / 100);
             $monthlyDepreciation = $annualDepreciation / 12;
             $totalDepreciation = $monthlyDepreciation * $monthsElapsed;
 
-            $bookValue = max($asset->initial_value - $totalDepreciation, $asset->salvage_value);
+            $bookValue = max($asset->initial_value - $totalDepreciation, ($asset->salvage_value ?? 0));
 
             $asset->update([
-                'book_value' => $bookValue,
+                'book_value' => round($bookValue, 2),
                 'depreciation_method' => 'straight_line',
             ]);
         }

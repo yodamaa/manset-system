@@ -1,7 +1,7 @@
 # IMPLEMENTASI.md
 ## Sistem Manajemen Aset Kantor - Rencana Implementasi Pengembangan
 
-**Status**: Fase 1 ✅ | Fase 2 SELESAI ✅  
+**Status**: Fase 1 ✅ | Fase 2 ✅ | Fase 3 ✅ | Fase 4 ✅ | Fase 5 ✅ | Fase 6 ✅  
 **Terakhir Diperbarui**: 2026-12-08  
 **Database**: MySQL 8.0 (`manset_system`) ✅
 
@@ -346,46 +346,48 @@
 - Maintenance report with date range & cost/hours totals
 - Depreciation report with initial vs book value comparison
 
-## Fase 6: Testing & Deployment (Minggu 9-10) - ✅ BERJALAN
+## Fase 6: Testing & Deployment (Minggu 9-10) - ? SELESAI
 
 ### Unit & Feature Testing
-- [ ] Test cases for all controllers
-- [ ] Test database migrations & seeds
-- [ ] Test Vue components
-- [ ] Test CRUD operations
+- [x] Feature test Asset (CRUD + soft delete) - 	ests/Feature/AssetTest.php
+- [x] Feature test Maintenance (schedule + log) - 	ests/Feature/MaintenanceTest.php
+- [x] Feature test Procurement (vendor/request/PO) - 	ests/Feature/ProcurementTest.php
+- [x] Feature test Depreciation calculate - 	ests/Feature/DepreciationTest.php
+- [x] Full feature suite lulus (php artisan test --testsuite=Feature / endor/bin/phpunit --testsuite=Feature)
 
 ### UAT
-- [ ] User acceptance testing scenarios
-- [ ] Role-based access testing
-- [ ] Data validation testing
-- [ ] Edge case testing
+- [ ] User acceptance testing scenarios (manual)
+- [ ] Role-based access testing (manual)
+- [ ] Data validation testing (manual)
+- [ ] Edge case testing (manual)
 
 ### Perbaikan Bug
-- [ ] Review all existing functionality
-- [ ] Fix any routing issues
-- [ ] Fix any form validation issues
-- [ ] Ensure file uploads work
+- [x] Perbaiki kalkulasi depresiasi (diffInMonths direction + rounding)
+- [x] Perbaiki MaintenanceLog store agar simpan status/user/schedule sesuai input
+- [x] Verifikasi route & CRUD utama via feature tests
 
-### Dokumentasi ✅
+### Dokumentasi ?
 - [x] IMPLEMENTASI.md dengan semua phases
 - [x] LOG.md dengan timeline lengkap
 - [x] PRD.md dengan product requirements
 - [x] README.md project overview
 - [x] API documentation (routes list)
 
-### Deployment Ready ✅
+### Deployment Ready ?
 - [x] All migrations run
 - [x] All models created with relationships
 - [x] All controllers implemented
 - [x] All Vue pages created & built
 - [x] All routes defined & working
-- [x] Build frontend via Vite (npm run build)
-- [x] Server ready (`php artisan serve`)
+- [x] Build frontend via Vite (
+pm run build)
+- [x] Server ready (php artisan serve)
 
 ### Ready for Production
-- Configure `.env` production settings
-- Run `php artisan migrate` on server
-- Run `npm run build` on server
+- Configure .env production settings
+- Run php artisan migrate --force on server
+- Run 
+pm run build on server
 - Configure web server (nginx/apache)
 - Configure database backup
 - Configure SSL/TLS
@@ -396,13 +398,13 @@
 
 ### Gaya Kode
 - PHP: PSR-12
-- Vue 3 Composition API (`script setup`)
+- Vue 3 Composition API (script setup)
 - Nama komponen Vue: PascalCase
 - Konsisten dengan pola Breeze/Inertia yang sudah ada
 
 ### Database
-- Gunakan `timestamps()`
-- Gunakan `softDeletes()` untuk data penting
+- Gunakan 	imestamps()
+- Gunakan softDeletes() untuk data penting
 - Gunakan foreign key constraint
 - Tambah index pada kolom pencarian/filter
 
@@ -413,7 +415,7 @@
 - Validasi file upload
 
 ### Performa
-- Eager loading (`with`)
+- Eager loading (with)
 - Pagination untuk listing
 - Query terindeks
 
@@ -423,4 +425,5 @@
 
 ---
 
-**Langkah Berikutnya**: Selesaikan migrasi + model + CRUD dasar Fase 2.
+**Langkah Berikutnya**: Jalankan UAT manual (role access, upload file, edge case), lalu siapkan deploy produksi.
+

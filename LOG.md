@@ -241,3 +241,4 @@ Fase 1 selesai. Fondasi Laravel 11 + Breeze + Vue 3 + Inertia + Spatie Permissio
 
 ### Kondisi Awal
 - Repo awal hanya berisi `PRD.md`.
+

@@ -34,6 +34,9 @@ class MaintenanceLogController extends Controller
     {
         $validated = $request->validate([
             'asset_id' => 'required|exists:assets,id',
+            'maintenance_schedule_id' => 'nullable|exists:maintenance_schedules,id',
+            'user_id' => 'nullable|exists:users,id',
+            'vendor_name' => 'nullable|string|max:255',
             'maintenance_date' => 'required|date',
             'maintenance_type' => 'required|string|max:50',
             'status' => 'required|in:scheduled,in_progress,completed,cancelled,postponed',
@@ -50,7 +53,7 @@ class MaintenanceLogController extends Controller
             'notes' => 'nullable|string',
         ]);
 
-        $validated['status'] = 'scheduled';
+        $validated['user_id'] = $validated['user_id'] ?? $request->user()->id;
 
         MaintenanceLog::create($validated);
 
