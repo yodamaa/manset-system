@@ -8,6 +8,9 @@ export {}
 declare module 'vue' {
   export interface GlobalComponents {
     ApplicationLogo: typeof import('./resources/js/components/ApplicationLogo.vue')['default']
+    CardStatisticsHorizontal: typeof import('./resources/js/@core/components/cards/CardStatisticsHorizontal.vue')['default']
+    CardStatisticsVertical: typeof import('./resources/js/@core/components/cards/CardStatisticsVertical.vue')['default']
+    CardStatisticsWithImages: typeof import('./resources/js/@core/components/cards/CardStatisticsWithImages.vue')['default']
     Checkbox: typeof import('./resources/js/components/Checkbox.vue')['default']
     DangerButton: typeof import('./resources/js/components/DangerButton.vue')['default']
     Dropdown: typeof import('./resources/js/components/Dropdown.vue')['default']
@@ -15,10 +18,12 @@ declare module 'vue' {
     InputError: typeof import('./resources/js/components/InputError.vue')['default']
     InputLabel: typeof import('./resources/js/components/InputLabel.vue')['default']
     Modal: typeof import('./resources/js/components/Modal.vue')['default']
+    MoreBtn: typeof import('./resources/js/@core/components/MoreBtn.vue')['default']
     NavLink: typeof import('./resources/js/components/NavLink.vue')['default']
     PrimaryButton: typeof import('./resources/js/components/PrimaryButton.vue')['default']
     ResponsiveNavLink: typeof import('./resources/js/components/ResponsiveNavLink.vue')['default']
     SecondaryButton: typeof import('./resources/js/components/SecondaryButton.vue')['default']
     TextInput: typeof import('./resources/js/components/TextInput.vue')['default']
+    ThemeSwitcher: typeof import('./resources/js/@core/components/ThemeSwitcher.vue')['default']
   }
 }
