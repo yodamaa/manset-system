@@ -5,6 +5,7 @@ const props = defineProps({
     required: true,
   },
 })
+import { Link } from '@inertiajs/vue3'
 </script>
 
 <template>
@@ -12,11 +13,9 @@ const props = defineProps({
     class="nav-link"
     :class="{ disabled: item.disable }"
   >
-    <Component
-      :is="item.to ? 'RouterLink' : 'a'"
-      :to="item.to"
+    <Link
       :href="item.href"
-      :target="item.target"
+      :replace="true"
     >
       <VIcon
         :icon="item.icon || 'ri-checkbox-blank-circle-line'"
@@ -32,7 +31,7 @@ const props = defineProps({
       >
         {{ item.badgeContent }}
       </span>
-    </Component>
+    </Link>
   </li>
 </template>
 
