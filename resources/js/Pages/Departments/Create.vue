@@ -1,77 +1,62 @@
-<template>
-  <AuthenticatedLayout>
-    <Head title="Tambah Departemen" />
-    <template #header>
-      <h2 class="font-semibold text-xl text-gray-800 leading-tight">Tambah Departemen</h2>
-    </template>
-
-    <div class="py-6">
-      <div class="max-w-xl mx-auto sm:px-6 lg:px-8">
-        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-          <form @submit.prevent="submitForm">
-            <div class="mb-4">
-              <label class="block text-sm font-medium text-gray-700">Kode *</label>
-              <input v-model="form.code" type="text" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" placeholder="HR, IT, FIN" />
-              <span v-if="errors.code" class="text-sm text-red-600">{{ errors.code }}</span>
-            </div>
-
-            <div class="mb-4">
-              <label class="block text-sm font-medium text-gray-700">Nama *</label>
-              <input v-model="form.name" type="text" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" />
-              <span v-if="errors.name" class="text-sm text-red-600">{{ errors.name }}</span>
-            </div>
-
-            <div class="mb-4">
-              <label class="block text-sm font-medium text-gray-700">Lokasi</label>
-              <select v-model="form.location_id" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
-                <option :value="null">-- Pilih Lokasi --</option>
-                <option v-for="loc in locations" :key="loc.id" :value="loc.id">{{ loc.code }} - {{ loc.name }}</option>
-              </select>
-            </div>
-
-            <div class="mb-4">
-              <label class="block text-sm font-medium text-gray-700">Kepala Departemen</label>
-              <select v-model="form.head_id" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
-                <option :value="null">-- Pilih Kepala --</option>
-                <option v-for="user in users" :key="user.id" :value="user.id">{{ user.name }} ({{ user.email }})</option>
-              </select>
-            </div>
-
-            <div class="mb-4">
-              <label class="block text-sm font-medium text-gray-700">Deskripsi</label>
-              <textarea v-model="form.description" rows="3" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"></textarea>
-            </div>
-
-            <div class="flex justify-end gap-2">
-              <Link :href="route('departments.index')" class="px-4 py-2 border border-gray-300 rounded-md text-gray-700 hover:bg-gray-50">Batal</Link>
-              <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700">Simpan</button>
-            </div>
-          </form>
-        </div>
-      </div>
-    </div>
-  </AuthenticatedLayout>
-</template>
-
 <script setup>
-import { Head, useForm, Link  } from '@inertiajs/vue3';
-import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
+import { Head, Link } from '@inertiajs/vue3';
+import { usePage } from '@inertiajs/vue3';
+import MaterioLayout from '@/Layouts/MaterioLayout.vue';
+import PageHeader from '@/components/App/PageHeader.vue';
+import FormCard from '@/components/App/FormCard.vue';
+import FormActions from '@/components/App/FormActions.vue';
+import FlashSnackbar from '@/components/App/FlashSnackbar.vue';
+import { useForm } from '@inertiajs/vue3';
 
-const props = defineProps({
-  locations: Object,
-  users: Object,
-  errors: Object,
-});
+const page = usePage();
+const locations = page.props.locations ?? [];
+const users = page.props.users ?? [];
 
 const form = useForm({
-  code: '',
-  name: '',
-  location_id: null,
-  head_id: null,
-  description: '',
+    code: '',
+    name: '',
+    location_id: null,
+    head_id: null,
+    description: '',
 });
-
-const submitForm = () => {
-  form.post(route('departments.store'));
-};
 </script>
+
+<template>
+  <MaterioLayout>
+    <Head title="Tambah Departemen" />
+    <PageHeader title="Tambah Departemen" :actions="[
+      { label: 'Batal', to: route('departments.index'), variant: 'tonal' }
+    ]" />
+    <FlashSnackbar />
+
+    <div class="py-6">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <FormCard title="Informasi Departemen">
+          <VRow>
+            <VCol cols="12">
+              <VTextField v-model="form.code" label="Kode Departemen *" required />
+            </VCol>
+            <VCol cols="12">
+              <VTextField v-model="form.name" label="Nama Departemen *" required />
+            </VCol>
+            <VCol cols="12">
+              <VSelect v-model="form.location_id" :items="locations" item-label="name" item-value="id" label="Lokasi" clearable />
+            </VCol>
+            <VCol cols="12">
+              <VSelect v-model="form.head_id" :items="users" item-label="name" item-value="id" label="Kepala Departemen" clearable />
+            </VCol>
+            <VCol cols="12">
+              <VTextarea v-model="form.description" label="Deskripsi" />
+            </VCol>
+          </VRow>
+        </FormCard>
+
+        <FormActions :cancel-href="route('departments.index')" @submit="form.post(route('departments.store'))">
+          <template #actions>
+            <VBtn type="submit">Simpan</VBtn>
+          </template>
+        </FormActions>
+      </div>
+    </div>
+  </MaterioLayout>
+</template>
