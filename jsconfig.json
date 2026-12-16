@@ -1,10 +1,14 @@
 {
-    "compilerOptions": {
-        "baseUrl": ".",
-        "paths": {
-            "@/*": ["resources/js/*"],
-            "ziggy-js": ["./vendor/tightenco/ziggy"]
-        }
-    },
-    "exclude": ["node_modules", "public"]
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["resources/js/*"],
+      "@core/*": ["resources/js/@core/*"],
+      "@layouts/*": ["resources/js/@layouts/*"],
+      "@images/*": ["resources/assets/images/*"],
+      "@styles/*": ["resources/assets/styles/*"],
+      "@configured-variables": ["resources/assets/styles/variables/_template.scss"]
+    }
+  },
+  "exclude": ["node_modules", "public"]
 }

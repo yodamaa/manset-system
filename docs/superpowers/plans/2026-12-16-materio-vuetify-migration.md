@@ -195,12 +195,14 @@ git commit -m "chore: add Vuetify/Vitest toolchain and disable Tailwind prefligh
 
 - [ ] **Step 1: Copy folder template**
 
+Catatan Windows/NTFS case-insensitive: proyek sudah punya `resources/js/Layouts/` (huruf besar). Jangan buat `resources/js/layouts` (huruf kecil) — folder akan bentrok dan path `@/layouts/...` akan gagal di CI Linux. Komponen shell template di-copy ke `resources/js/Layouts/components/`.
+
 ```powershell
 $src='D:\REHAN\materio-vuetify-vuejs-admin-template-free\javascript-version\src'
 $dst='D:\REHAN\laragon\www\manset-system\resources\js'
 Copy-Item "$src\@core" "$dst\@core" -Recurse
 Copy-Item "$src\@layouts" "$dst\@layouts" -Recurse
-Copy-Item "$src\layouts" "$dst\layouts" -Recurse
+Copy-Item "$src\layouts\components" "$dst\Layouts\components" -Recurse
 Copy-Item "$src\assets" "$dst\assets" -Recurse
 New-Item -ItemType Directory "$dst\plugins" -Force | Out-Null
 Copy-Item "$src\plugins\vuetify" "$dst\plugins\vuetify" -Recurse
@@ -208,15 +210,11 @@ Copy-Item "$src\plugins\iconify" "$dst\plugins\iconify" -Recurse
 Copy-Item "$src\plugins\webfontloader.js" "$dst\plugins\webfontloader.js"
 ```
 
-Jangan copy `plugins/router`, `plugins/pinia.js`, `components/UpgradeToPro.vue`, `components/ErrorHeader.vue`, `pages/`, `plugins/iconify/package.json` (proyek sudah `type: module`).
+Jangan copy `layouts/default.vue`, `layouts/blank.vue` (router demo), `plugins/router`, `plugins/pinia.js`, `components/UpgradeToPro.vue`, `components/ErrorHeader.vue`, `pages/`, `plugins/iconify/package.json` (proyek sudah `type: module`).
 
-- [ ] **Step 2: Hapus `layouts/default.vue` dan `layouts/blank.vue` demo router**
+- [ ] **Step 2: Verifikasi isi `resources/js/Layouts/components/`**
 
-Keduanya memakai `RouterView`. Ganti `resources/js/layouts/default.vue` dengan shell MANSET di Task 4 (`resources/js/Layouts/MaterioLayout.vue`); hapus dua file ini sekarang:
-
-```powershell
-Remove-Item 'D:\REHAN\laragon\www\manset-system\resources\js\layouts\default.vue','D:\REHAN\laragon\www\manset-system\resources\js\layouts\blank.vue'
-```
+Harus ada 5 file: `NavItems.vue`, `Footer.vue`, `UserProfile.vue`, `NavbarThemeSwitcher.vue`, `DefaultLayoutWithVerticalNav.vue`. Jika copy gagal karena path, jalankan manual per file.
 
 - [ ] **Step 3: Perbaiki `build-icons.js` agar jalan di ESM**
 
@@ -328,11 +326,11 @@ git commit -m "feat: register Vuetify plugins and global VApp in Inertia root"
 
 **Files:**
 - Create: `resources/js/Layouts/MaterioLayout.vue`
-- Create: `resources/js/layouts/components/NavItems.vue` (ganti versi demo)
-- Create: `resources/js/layouts/components/UserProfile.vue` (ganti versi demo)
+- Modify: `resources/js/Layouts/components/NavItems.vue` (ganti versi demo)
+- Modify: `resources/js/Layouts/components/UserProfile.vue` (ganti versi demo)
 - Modify: `resources/js/@layouts/components/VerticalNavLink.vue` (RouterLink → Inertia Link)
 - Modify: `resources/js/@layouts/components/VerticalNavGroup.vue` (RouterLink → Inertia Link, jika ada)
-- Modify: `resources/js/layouts/components/DefaultLayoutWithVerticalNav.vue` (branding MANSET, hapus link GitHub, sembunyikan ThemeSwitcher)
+- Modify: `resources/js/Layouts/components/DefaultLayoutWithVerticalNav.vue` (branding MANSET, hapus link GitHub, sembunyikan ThemeSwitcher)
 
 **Interfaces:**
 - Consumes: `VerticalNavLayout`, `VerticalNavLink`, `VerticalNavGroup`, `VerticalNavSectionTitle` (Task 2).
@@ -388,12 +386,15 @@ Ganti seluruh isi demo: `VMenu` dengan nama/email dari `usePage().props.auth.use
 
 - [ ] **Step 4: Buat `resources/js/Layouts/MaterioLayout.vue`**
 
+Hapus dulu `resources/js/Layouts/components/DefaultLayoutWithVerticalNav.vue` — `MaterioLayout.vue` di bawah memakai `VerticalNavLayout` langsung, tidak lewat wrapper template itu.
+
 ```vue
 <script setup>
+import { Link, router, usePage } from '@inertiajs/vue3';
 import VerticalNavLayout from '@layouts/components/VerticalNavLayout.vue';
-import NavItems from '@/layouts/components/NavItems.vue';
-import Footer from '@/layouts/components/Footer.vue';
-import UserProfile from '@/layouts/components/UserProfile.vue';
+import NavItems from '@/Layouts/components/NavItems.vue';
+import Footer from '@/Layouts/components/Footer.vue';
+import UserProfile from '@/Layouts/components/UserProfile.vue';
 </script>
 
 <template>
@@ -1027,7 +1028,7 @@ Grafik hanya ditambahkan bila diminta setelah batch ini; kalau ya, tambah `apexc
 - Modify: `resources/js/Pages/Auth/Login.vue`, `Register.vue`, `ForgotPassword.vue`, `ResetPassword.vue`, `VerifyEmail.vue`, `ConfirmPassword.vue`
 - Modify: `resources/js/Pages/Profile/Edit.vue`, `Profile/Partials/UpdateProfileInformationForm.vue`, `UpdatePasswordForm.vue`, `DeleteUserForm.vue`
 - Modify: `resources/js/Pages/Welcome.vue`
-- Modify: `resources/js/layouts/components/DefaultLayoutWithVerticalNav.vue` (aktifkan `NavbarThemeSwitcher`)
+- Modify: `resources/js/Layouts/MaterioLayout.vue` (aktifkan `NavbarThemeSwitcher`)
 - Delete: `resources/js/Layouts/AuthenticatedLayout.vue`, `resources/js/Layouts/GuestLayout.vue`
 - Modify: `resources/js/Pages/Dashboard.vue` dan seluruh page (memastikan tidak ada import layout lama)
 
@@ -1049,7 +1050,7 @@ Halaman publik sederhana: hero MANSET + `VBtn` ke `route('login')` dan `route('r
 
 - [ ] **Step 4: Aktifkan theme switcher**
 
-Tambahkan `NavbarThemeSwitcher` di `DefaultLayoutWithVerticalNav.vue` (di kiri `UserProfile`) dan aktifkan `NavbarThemeSwitcher` komponen yang sudah diporting. Verifikasi mode gelap: nav, tabel, card, form, dialog terbaca.
+Tambahkan `NavbarThemeSwitcher` (dari `resources/js/Layouts/components/NavbarThemeSwitcher.vue`) di `MaterioLayout.vue` navbar, di kiri `UserProfile`. Verifikasi mode gelap: nav, tabel, card, form, dialog terbaca.
 
 - [ ] **Step 5: Hapus layout lama**
 

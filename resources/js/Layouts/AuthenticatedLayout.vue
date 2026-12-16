@@ -137,7 +137,7 @@ const closeMobile = () => {
 </script>
 
 <template>
-    <div class="min-h-screen bg-slate-100">
+    <div class="min-h-screen bg-slate-100 legacy-ui">
         <!-- Mobile sidebar backdrop -->
         <div v-show="sidebarOpen" class="fixed inset-0 z-40 flex lg:hidden">
             <div class="fixed inset-0 bg-slate-900/60" @click="sidebarOpen = false"></div>
