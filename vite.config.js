@@ -25,7 +25,7 @@ export default defineConfig({
     vueJsx(),
     vuetify({
       styles: {
-        configFile: 'resources/assets/styles/variables/_vuetify.scss',
+        configFile: 'resources/js/assets/styles/variables/_vuetify.scss',
       },
     }),
     svgLoader(),
@@ -56,9 +56,9 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./resources/js', import.meta.url)),
       '@core': fileURLToPath(new URL('./resources/js/@core', import.meta.url)),
       '@layouts': fileURLToPath(new URL('./resources/js/@layouts', import.meta.url)),
-      '@images': fileURLToPath(new URL('./resources/assets/images', import.meta.url)),
-      '@styles': fileURLToPath(new URL('./resources/assets/styles', import.meta.url)),
-      '@configured-variables': fileURLToPath(new URL('./resources/assets/styles/variables/_template.scss', import.meta.url)),
+      '@images': fileURLToPath(new URL('./resources/js/assets/images', import.meta.url)),
+      '@styles': fileURLToPath(new URL('./resources/js/assets/styles', import.meta.url)),
+      '@configured-variables': fileURLToPath(new URL('./resources/js/assets/styles/variables/_template.scss', import.meta.url)),
     },
   },
   optimizeDeps: {
