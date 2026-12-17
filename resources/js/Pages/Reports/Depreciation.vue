@@ -1,6 +1,6 @@
 <script setup>
 import { Head, Link } from '@inertiajs/vue3';
-import MaterioLayout from '@/Layouts/MaterioLayout.vue';
+import { router } from '@inertiajs/vue3';
 import PageHeader from '@/components/App/PageHeader.vue';
 import FlashSnackbar from '@/components/App/FlashSnackbar.vue';
 import { ref } from 'vue';

@@ -1,5 +1,8 @@
 <script setup>
+import { Head, Link, usePage } from '@inertiajs/vue3';
 import MaterioLayout from '@/Layouts/MaterioLayout.vue';
+import PageHeader from '@/Components/App/PageHeader.vue';
+import FlashSnackbar from '@/Components/App/FlashSnackbar.vue';
 
 const page = usePage();
 </script>
@@ -18,7 +21,7 @@ const page = usePage();
             <VCardText>
               Aplikasi manajemen aset kantor. Silakan mulai dengan memasukkan data aset atau mengecek status inventaris.
             </VCardText>
-            <VCardActions>
+            <VCardActions class="justify-center">
               <Link href="/dashboard" class="text-blue-600 hover underline font-medium">Menuju Dashboard</Link>
             </VCardActions>
           </VCard>

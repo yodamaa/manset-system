@@ -7,7 +7,7 @@ export default defineComponent({
     const isOverlayNavActive = ref(false)
     const isLayoutOverlayVisible = ref(false)
     const toggleIsOverlayNavActive = useToggle(isOverlayNavActive)
-    const route = useRoute()
+    const route = { meta: { layoutWrapperClasses: '' } }
     const { mdAndDown } = useDisplay()
 
 
