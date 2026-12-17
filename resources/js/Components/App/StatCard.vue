@@ -1,45 +1,23 @@
 <script setup>
 defineProps({
-  title: {
-    type: String,
-    required: true,
-  },
-  value: {
-    type: String,
-    required: true,
-  },
-  subtitle: {
-    type: String,
-    default: '',
-  },
-  icon: {
-    type: String,
-    default: 'ri-trend-line-2-line',
-  },
-  color: {
-    type: String,
-    default: 'primary',
-  },
+  label: { type: String, default: '' },
+  title: { type: String, default: '' },
+  value: { type: [String, Number], default: 0 },
+  subtitle: { type: String, default: '' },
+  icon: { type: String, default: 'ri-line-chart-line' },
+  color: { type: String, default: 'primary' },
 })
 </script>
 
 <template>
-  <v-card
-    class="pa-4 fill-height"
-    elevation="2"
-    :color="color"
-    outlined
-  >
-    <v-card-title>
-      <v-row>
-        <v-col cols="12">
-          <span class="headline pb-3">{{ value }}</span>
-          <v-subtitle-text class="caption">{{ subtitle }}</v-subtitle-text>
-        </v-col>
-        <v-col cols="12">
-          <v-icon right>{{ icon }}</v-icon>
-        </v-col>
-      </v-row>
-    </v-card-title>
-  </v-card>
+  <VCard class="pa-2" :color="color" variant="tonal">
+    <VCardText class="d-flex align-center justify-space-between">
+      <div>
+        <div class="text-body-2 text-medium-emphasis">{{ label || title }}</div>
+        <div class="text-h5 font-weight-medium">{{ value }}</div>
+        <div v-if="subtitle" class="text-caption text-medium-emphasis">{{ subtitle }}</div>
+      </div>
+      <VIcon :icon="icon" size="32" :color="color" />
+    </VCardText>
+  </VCard>
 </template>

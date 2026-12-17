@@ -1,9 +1,9 @@
 <script setup>
 import VerticalNavLayout from '@layouts/components/VerticalNavLayout.vue'
-import NavItems from '@/layouts/layouts/components/NavItems.vue'
-import UserProfile from '@/layouts/layouts/components/UserProfile.vue'
-import NavbarThemeSwitcher from '@/layouts/layouts/components/NavbarThemeSwitcher.vue'
-import { Link } from '@inertiajs/vue3'
+import NavItems from '@/Layouts/layouts/components/NavItems.vue'
+import UserProfile from '@/Layouts/layouts/components/UserProfile.vue'
+import NavbarThemeSwitcher from '@/Layouts/layouts/components/NavbarThemeSwitcher.vue'
+import ConfirmDialog from '@/Components/App/ConfirmDialog.vue'
 </script>
 
 <template>
@@ -26,4 +26,5 @@ import { Link } from '@inertiajs/vue3'
 
     <slot />
   </VerticalNavLayout>
+  <ConfirmDialog />
 </template>

@@ -2,10 +2,10 @@
 import { Head, Link } from '@inertiajs/vue3';
 import { usePage, router } from '@inertiajs/vue3';
 import MaterioLayout from '@/Layouts/MaterioLayout.vue';
-import PageHeader from '@/components/App/PageHeader.vue';
-import FormCard from '@/components/App/FormCard.vue';
-import FormActions from '@/components/App/FormActions.vue';
-import FlashSnackbar from '@/components/App/FlashSnackbar.vue';
+import PageHeader from '@/Components/App/PageHeader.vue';
+import FormCard from '@/Components/App/FormCard.vue';
+import FormActions from '@/Components/App/FormActions.vue';
+import FlashSnackbar from '@/Components/App/FlashSnackbar.vue';
 import { useForm } from '@inertiajs/vue3';
 
 const page = usePage();

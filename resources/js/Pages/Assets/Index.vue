@@ -2,9 +2,9 @@
 import { Head, Link } from '@inertiajs/vue3';
 import { usePage, router } from '@inertiajs/vue3';
 import MaterioLayout from '@/Layouts/MaterioLayout.vue';
-import PageHeader from '@/components/App/PageHeader.vue';
-import DataTable from '@/components/App/DataTable.vue';
-import FlashSnackbar from '@/components/App/FlashSnackbar.vue';
+import PageHeader from '@/Components/App/PageHeader.vue';
+import DataTable from '@/Components/App/DataTable.vue';
+import FlashSnackbar from '@/Components/App/FlashSnackbar.vue';
 import { useConfirm } from '@/composables/useConfirm';
 import { ref } from 'vue';
 
@@ -19,7 +19,7 @@ const statuses = page.props.statuses ?? [];
 const conditions = page.props.conditions ?? [];
 
 // DataTable meta & handlers
-const paginator = page.props.paginator ?? { data: [], total: 0, current_page: 1, last_page: 1, per_page: 10, from: 0, to: 0 };
+const paginator = page.props.assets ?? { data: [], total: 0, current_page: 1, last_page: 1, per_page: 10, from: 0, to: 0 };
 const headers = [
     { text: 'Kode Aset', align: 'start', sortable: false },
     { text: 'Nama', align: 'start', sortable: false },
@@ -64,14 +64,14 @@ const applyFilters = () => {
             @search="applyFilters"
           >
             <template #item.actions="{ item }">
-              <Link :to="route('assets.edit', item.id)" class="text-blue-600 hover underline mr-2">Edit</Link>
+              <Link :href="route('assets.edit', item.id)" class="text-blue-600 hover underline mr-2">Edit</Link>
               <button @click="destroy(item.id)" class="text-rose-600 hover underline">Hapus</button>
             </template>
           </DataTable>
         </div>
 
         <div v-else class="px-6 py-12 text-center text-sm text-slate-500">
-            Tidak ada aset. <Link :to="route('assets.create')" class="font-medium text-blue-600 hover:text-blue-700">Buat yang baru</Link>
+            Tidak ada aset. <Link :href="route('assets.create')" class="font-medium text-blue-600 hover:text-blue-700">Buat yang baru</Link>
         </div>
       </div>
     </div>

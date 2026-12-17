@@ -1,17 +1,20 @@
 <script setup>
+import { computed, ref, watch } from 'vue'
 import { usePage } from '@inertiajs/vue3'
-import { computed } from 'vue'
 
 const page = usePage()
-const flash = computed(() => page.props.flash)
+const flash = computed(() => page.props.flash ?? {})
+const message = computed(() => flash.value.success || flash.value.error || '')
+const color = computed(() => (flash.value.error && !flash.value.success ? 'error' : 'success'))
+const show = ref(false)
+
+watch(message, (m) => {
+  if (m) show.value = true
+}, { immediate: true })
 </script>
 
 <template>
-  <v-snackbar
-    v-if="flash.value"
-    color="success"
-    multi-line
-  >
-    {{ flash.value.message }}
-  </v-snackbar>
+  <VSnackbar v-model="show" :color="color" :timeout="3000" location="top right">
+    {{ message }}
+  </VSnackbar>
 </template>

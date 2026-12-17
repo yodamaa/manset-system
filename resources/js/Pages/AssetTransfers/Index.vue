@@ -7,7 +7,7 @@ import DataTable from '@/components/App/DataTable.vue';
 import FlashSnackbar from '@/components/App/FlashSnackbar.vue';
 
 const page = usePage();
-const paginator = page.props.paginator ?? { data: [], total: 0, current_page: 1, last_page: 1 };
+const paginator = page.props.transfers ?? { data: [], total: 0, current_page: 1, last_page: 1 };
 const filterForm = page.props.filters ?? {};
 
 const headers = [

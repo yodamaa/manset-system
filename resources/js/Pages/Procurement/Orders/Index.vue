@@ -9,7 +9,7 @@ import { useConfirm } from '@/composables/useConfirm';
 
 const page = usePage();
 const { ask } = useConfirm();
-const paginator = page.props.paginator ?? { data: [], total: 0, current_page: 1, last_page: 1 };
+const paginator = page.props.orders ?? { data: [], total: 0, current_page: 1, last_page: 1 };
 const filterForm = page.props.filters ?? {};
 
 const headers = [

@@ -1,63 +1,23 @@
 <script setup>
-import { usePage, router } from '@inertiajs/vue3'
-import { ref } from 'vue'
+import { confirmStore } from './confirmStore'
 
-const isOpen = ref(false)
-const resolve = ref(null)
-
-const open = (message) => {
-  isOpen.value = true
-  resolve.value = null
-}
-
-const close = () => {
-  isOpen.value = false
-}
-
-const accept = () => {
-  resolve.value && resolve.value(true)
-  close()
-}
-
-const cancel = () => {
-  resolve.value && resolve.value(false)
-  close()
-}
-
-watch(isOpen, (val) => {
-  if (!val) {
-    resolve.value = null
-  }
-})
+const store = confirmStore
 </script>
 
 <template>
-  <v-dialog v-model="isOpen" max-width="290">
-    <v-card>
-      <v-card-title>
-        <span class="headline">Konfirmasi</span>
-      </v-card-title>
-
-      <v-card-text>
-        <p>{{ message }}</p>
-      </v-card-text>
-
-      <v-card-actions>
-        <v-btn
-          text
-          color="blue"
-          @click="cancel"
-        >
-          Batal
-        </v-btn>
-        <v-btn
-          text
-          color="green"
-          @click="accept"
-        >
-          Ya
-        </v-btn>
-      </v-card-actions>
-    </v-card>
-  </v-dialog>
+  <VDialog
+    :model-value="store.state.open"
+    max-width="400"
+    @update:model-value="(v) => { if (!v) store.cancel() }"
+  >
+    <VCard>
+      <VCardTitle class="text-h6">{{ store.state.title }}</VCardTitle>
+      <VCardText>{{ store.state.message }}</VCardText>
+      <VCardActions>
+        <VSpacer />
+        <VBtn variant="text" @click="store.cancel()">Batal</VBtn>
+        <VBtn color="primary" variant="flat" @click="store.accept()">Ya</VBtn>
+      </VCardActions>
+    </VCard>
+  </VDialog>
 </template>

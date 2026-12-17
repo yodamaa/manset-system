@@ -1,6 +1,10 @@
 <script setup>
 import { Head, useForm } from '@inertiajs/vue3';
 import MaterioLayout from '@/Layouts/MaterioLayout.vue';
+import PageHeader from '@/Components/App/PageHeader.vue';
+import FormCard from '@/Components/App/FormCard.vue';
+import FormActions from '@/Components/App/FormActions.vue';
+import FlashSnackbar from '@/Components/App/FlashSnackbar.vue';
 
 const props = defineProps({ user: Object });
 
@@ -23,25 +27,20 @@ const submit = () => {
 
     <div class="py-6">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="bg-white overflow-hidden shadow-sm rounded-xl border border-slate-200 p-6">
+        <form @submit.prevent="submit">
           <FormCard title="Informasi Profil">
             <VRow>
               <VCol cols="12">
-                <VTextField v-model="form.name" label="Nama Lengkap" required />
+                <VTextField v-model="form.name" label="Nama Lengkap" required :error-messages="form.errors.name" />
               </VCol>
               <VCol cols="12">
-                <VTextField v-model="form.email" label="Email" type="email" required />
+                <VTextField v-model="form.email" label="Email" type="email" required :error-messages="form.errors.email" />
               </VCol>
             </VRow>
           </FormCard>
 
-          <FormActions :cancel-href="route('profile.index')" @submit="form.patch(route('profile.update'), { preserveState: true, preserveScroll: true })">
-            <template #actions>
-              <VBtn type="submit">Perbarui</VBtn>
-              <Link :href="cancelHref" class="text-slate-600 hover underline">Batal</Link>
-            </template>
-          </FormActions>
-        </div>
+          <FormActions cancel-href="/dashboard" :processing="form.processing" />
+        </form>
       </div>
     </div>
   </MaterioLayout>

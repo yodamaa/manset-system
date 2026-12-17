@@ -2,14 +2,14 @@
 import { Head, Link } from '@inertiajs/vue3';
 import { usePage, router } from '@inertiajs/vue3';
 import MaterioLayout from '@/Layouts/MaterioLayout.vue';
-import PageHeader from '@/components/App/PageHeader.vue';
-import DataTable from '@/components/App/DataTable.vue';
-import FlashSnackbar from '@/components/App/FlashSnackbar.vue';
+import PageHeader from '@/Components/App/PageHeader.vue';
+import DataTable from '@/Components/App/DataTable.vue';
+import FlashSnackbar from '@/Components/App/FlashSnackbar.vue';
 import { useConfirm } from '@/composables/useConfirm';
 
 const page = usePage();
 const { ask } = useConfirm();
-const paginator = page.props.paginator ?? { data: [], total: 0, current_page: 1, last_page: 1 };
+const paginator = page.props.departments ?? { data: [], total: 0, current_page: 1, last_page: 1 };
 const filterForm = page.props.filters ?? {};
 
 const headers = [
@@ -49,7 +49,7 @@ const applyFilters = () => {
             @search="applyFilters"
           >
             <template #item.actions="{ item }">
-              <Link :to="route('departments.edit', item.id)" class="text-blue-600 hover underline mr-2">Edit</Link>
+              <Link :href="route('departments.edit', item.id)" class="text-blue-600 hover underline mr-2">Edit</Link>
               <button @click="destroy(item.id)" class="text-rose-600 hover underline">Hapus</button>
             </template>
           </DataTable>

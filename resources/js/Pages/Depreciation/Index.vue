@@ -1,41 +1,37 @@
 <script setup>
-import { Head, Link } from '@inertiajs/vue3';
+import { Head } from '@inertiajs/vue3';
 import { usePage, router } from '@inertiajs/vue3';
 import MaterioLayout from '@/Layouts/MaterioLayout.vue';
-import PageHeader from '@/components/App/PageHeader.vue';
-import DataTable from '@/components/App/DataTable.vue';
-import FlashSnackbar from '@/components/App/FlashSnackbar.vue';
+import PageHeader from '@/Components/App/PageHeader.vue';
+import DataTable from '@/Components/App/DataTable.vue';
+import FlashSnackbar from '@/Components/App/FlashSnackbar.vue';
 import { useConfirm } from '@/composables/useConfirm';
 
 const page = usePage();
 const { ask } = useConfirm();
-const paginator = page.props.paginator ?? { data: [], total: 0, current_page: 1, last_page: 1 };
-const filterForm = page.props.filters ?? {};
+const paginator = page.props.assets ?? { data: [], total: 0, current_page: 1, last_page: 1, per_page: 20 };
 
 const headers = [
-    { text: 'Aset', align: 'start', sortable: false },
-    { text: 'Nilai Awal', align: 'end', sortable: false },
-    { text: 'Depresiasi (%)', align: 'center', sortable: false },
-    { text: 'Nilai Buku', align: 'end', sortable: false },
-    { text: 'Tahun', align: 'center', sortable: false },
+    { title: 'Aset', key: 'asset', sortable: false },
+    { title: 'Nilai Awal', align: 'end', key: 'initial_value', sortable: false },
+    { title: 'Nilai Buku', align: 'end', key: 'book_value', sortable: false },
+    { title: 'Metode', align: 'center', key: 'depreciation_method', sortable: false },
 ];
 
-const destroy = async (id) => {
-    if (await ask({ title: 'Hapus Depresiasi', message: 'Data depresiasi akan dihapus. Lanjutkan?' })) {
-        router.delete(route('depreciation.destroy', id), { preserveScroll: true });
+const calculate = async () => {
+    if (await ask({ title: 'Hitung Depresiasi', message: 'Hitung depresiasi untuk semua aset sekarang?' })) {
+        router.post(route('depreciation.calculate'), {}, { preserveScroll: true });
     }
 };
 
-const applyFilters = () => {
-    router.get(window.location.pathname, { search: filterForm.search }, { preserveState: true, preserveScroll: true, replace: true });
-};
+const formatRp = (v) => v ? 'Rp ' + Number(v).toLocaleString('id-ID') : '-';
 </script>
 
 <template>
   <MaterioLayout>
     <Head title="Depresiasi Aset" />
     <PageHeader title="Data Depresiasi" :actions="[
-      { label: 'Hitung Depresiasi', variant: 'primary', action: () => ask({ title: 'Konfirmasi', message: 'Lakukan perhitungan depresiasi untuk aset yang dipilih?' }) }
+      { label: 'Hitung Depresiasi', variant: 'primary', action: calculate }
     ]" />
     <FlashSnackbar />
 
@@ -45,12 +41,18 @@ const applyFilters = () => {
           <DataTable
             :paginator="paginator"
             :headers="headers"
-            :search-value="filterForm.search"
-            @search="applyFilters"
           >
-            <template #item.actions="{ item }">
-              <Link :to="route('depreciation.edit', item.id)" class="text-blue-600 hover underline mr-2">Edit</Link>
-              <button @click="destroy(item.id)" class="text-rose-600 hover underline">Hapus</button>
+            <template #item.asset="{ item }">
+              {{ item.asset_code }} — {{ item.name }}
+            </template>
+            <template #item.initial_value="{ item }">
+              {{ formatRp(item.initial_value) }}
+            </template>
+            <template #item.book_value="{ item }">
+              {{ item.book_value ? formatRp(item.book_value) : '-' }}
+            </template>
+            <template #item.depreciation_method="{ item }">
+              {{ item.depreciation_method || '-' }}
             </template>
           </DataTable>
         </div>

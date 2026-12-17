@@ -2,28 +2,28 @@
 import { Head, Link } from '@inertiajs/vue3';
 import { usePage, router } from '@inertiajs/vue3';
 import MaterioLayout from '@/Layouts/MaterioLayout.vue';
-import PageHeader from '@/components/App/PageHeader.vue';
-import DataTable from '@/components/App/DataTable.vue';
-import FlashSnackbar from '@/components/App/FlashSnackbar.vue';
+import PageHeader from '@/Components/App/PageHeader.vue';
+import DataTable from '@/Components/App/DataTable.vue';
+import FlashSnackbar from '@/Components/App/FlashSnackbar.vue';
 import { useConfirm } from '@/composables/useConfirm';
 
 const page = usePage();
 const { ask } = useConfirm();
-const paginator = page.props.paginator ?? { data: [], total: 0, current_page: 1, last_page: 1 };
+const paginator = page.props.assignments ?? { data: [], total: 0, current_page: 1, last_page: 1, per_page: 10 };
 const filterForm = page.props.filters ?? {};
 
 const headers = [
-    { text: 'Aset', align: 'start', sortable: false },
-    { text: 'User', align: 'start', sortable: false },
-    { text: 'Assigned At', align: 'start', sortable: false },
-    { text: 'Expected Return', align: 'start', sortable: false },
-    { text: 'Status', align: 'center', sortable: false },
-    { text: 'Aksi', align: 'end', sortable: false },
+    { title: 'Aset', key: 'asset', sortable: false },
+    { title: 'User', key: 'user', sortable: false },
+    { title: 'Assigned At', key: 'assigned_at', sortable: false },
+    { title: 'Expected Return', key: 'expected_return_date', sortable: false },
+    { title: 'Status', align: 'center', key: 'status', sortable: false },
+    { title: 'Aksi', align: 'end', key: 'actions', sortable: false },
 ];
 
-const returnAsset = async (id) => {
-    if (await ask({ title: 'Kembalikan Aset', message: 'Konfirmasi pengembalian aset?' })) {
-        router.post(route('asset-assignments.return', id), {}, { preserveScroll: true });
+const destroy = async (id) => {
+    if (await ask({ title: 'Hapus Penugasan', message: 'Penugasan akan dihapus dan aset dikembalikan ke available. Lanjutkan?' })) {
+        router.delete(route('asset-assignments.destroy', id), { preserveScroll: true });
     }
 };
 
@@ -35,7 +35,9 @@ const applyFilters = () => {
 <template>
   <MaterioLayout>
     <Head title="Penugasan Aset" />
-    <PageHeader title="Daftar Penugasan" />
+    <PageHeader title="Daftar Penugasan" :actions="[
+      { label: '+ Buat Penugasan', to: route('asset-assignments.create'), variant: 'primary' }
+    ]" />
     <FlashSnackbar />
 
     <div class="py-6">
@@ -47,8 +49,16 @@ const applyFilters = () => {
             :search-value="filterForm.search"
             @search="applyFilters"
           >
+            <template #item.asset="{ item }">
+              {{ item.asset?.asset_code }} — {{ item.asset?.name }}
+            </template>
+            <template #item.user="{ item }">
+              {{ item.user?.name || '-' }}
+            </template>
             <template #item.actions="{ item }">
-              <button v-if="!item.returned_at" @click="returnAsset(item.id)" class="text-blue-600 hover underline">Return</button>
+              <Link :href="route('asset-assignments.show', item.id)" class="text-blue-600 hover underline mr-2">Detail</Link>
+              <Link :href="route('asset-assignments.edit', item.id)" class="text-blue-600 hover underline mr-2">Edit</Link>
+              <button @click="destroy(item.id)" class="text-rose-600 hover underline">Hapus</button>
             </template>
           </DataTable>
         </div>
