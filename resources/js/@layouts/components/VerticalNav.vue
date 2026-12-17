@@ -57,8 +57,8 @@ const handleNavScroll = evt => {
     <!-- 👉 Header -->
     <div class="nav-header">
       <slot name="nav-header">
-        <RouterLink
-          to="/"
+        <a
+          href="/"
           class="app-logo app-title-wrapper"
         >
           <div
@@ -69,7 +69,7 @@ const handleNavScroll = evt => {
           <h1 class="font-weight-medium leading-normal text-xl text-uppercase">
             Materio
           </h1>
-        </RouterLink>
+        </a>
       </slot>
     </div>
     <slot name="before-nav-items">
