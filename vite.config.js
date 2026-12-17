@@ -41,7 +41,7 @@ export default defineConfig({
       vueTemplate: true,
     }),
     Components({
-      dirs: ['resources/js/@core/components', 'resources/js/components'],
+      dirs: ['resources/js/@core/components', 'resources/js/Components'],
       dts: true,
       resolvers: [
         (componentName) => {
