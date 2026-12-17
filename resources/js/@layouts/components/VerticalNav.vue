@@ -25,7 +25,7 @@ const refNav = ref()
 /*ℹ️ Close overlay side when route is changed
 Close overlay vertical nav when link is clicked
 */
-const route = useRoute()
+const route = { meta: {} }
 
 watch(() => route.path, () => {
   props.toggleIsOverlayNavActive(false)
