@@ -1,14 +1,11 @@
 <script setup>
-import { Head } from '@inertiajs/vue3';
-import { usePage } from '@inertiajs/vue3';
+import { Head, usePage } from '@inertiajs/vue3';
 import MaterioLayout from '@/Layouts/MaterioLayout.vue';
-import PageHeader from '@/components/App/PageHeader.vue';
-import StatCard from '@/components/App/StatCard.vue';
-import FlashSnackbar from '@/components/App/FlashSnackbar.vue';
+import PageHeader from '@/Components/App/PageHeader.vue';
+import StatCard from '@/Components/App/StatCard.vue';
+import FlashSnackbar from '@/Components/App/FlashSnackbar.vue';
 
 const page = usePage();
-
-// Stats from Inertia props
 const stats = page.props.stats ?? {};
 const recentAssets = page.props.recent_assets ?? [];
 const recentAssignments = page.props.recent_assignments ?? [];
@@ -20,33 +17,43 @@ const recentAssignments = page.props.recent_assignments ?? [];
     <PageHeader title="Dashboard" subtitle="Ringkasan aset, penugasan, maintenance, dan pengadaan" />
     <FlashSnackbar />
 
-    <div class="py-6">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-6">
+    <div class="pa-6">
+      <VRow>
         <!-- Stat Cards -->
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <VCol cols="12" sm="6" lg="3">
           <StatCard label="Total Aset" :value="String(stats?.total_assets ?? 0)" icon="ri-archive-2-line" color="primary" />
+        </VCol>
+        <VCol cols="12" sm="6" lg="3">
           <StatCard label="Aset Available" :value="String(stats?.available_assets ?? 0)" icon="ri-checkbox-circle-line" color="success" />
+        </VCol>
+        <VCol cols="12" sm="6" lg="3">
           <StatCard label="Aset Assigned" :value="String(stats?.assigned_assets ?? 0)" icon="ri-radio-box-line" color="info" />
+        </VCol>
+        <VCol cols="12" sm="6" lg="3">
           <StatCard label="Under Maintenance" :value="String(stats?.maintenance_assets ?? 0)" icon="ri-tools-line" color="warning" />
-        </div>
+        </VCol>
 
         <!-- Recent Assets & Assignments -->
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div v-if="recentAssets.length > 0" class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
-            <h3 class="text-sm font-medium text-slate-500 mb-2">Aset Terbaru</h3>
-            <ul class="space-y-1 text-sm">
-              <li v-for="asset in recentAssets" :key="asset.id">{{ asset.asset_code }} - {{ asset.name }}</li>
-            </ul>
-          </div>
+        <VCol cols="12" md="6" v-if="recentAssets.length > 0">
+          <VCard title="Aset Terbaru">
+            <VCardText>
+              <VList>
+                <VListItem v-for="asset in recentAssets" :key="asset.id" :title="asset.name" :subtitle="asset.asset_code" />
+              </VList>
+            </VCardText>
+          </VCard>
+        </VCol>
 
-          <div v-if="recentAssignments.length > 0" class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
-            <h3 class="text-sm font-medium text-slate-500 mb-2">Penugasan Terbaru</h3>
-            <ul class="space-y-1 text-sm">
-              <li v-for="assignment in recentAssignments" :key="assignment.id">{{ assignment.asset_code }} - {{ assignment.user_name }}</li>
-            </ul>
-          </div>
-        </div>
-      </div>
+        <VCol cols="12" md="6" v-if="recentAssignments.length > 0">
+          <VCard title="Penugasan Terbaru">
+            <VCardText>
+              <VList>
+                <VListItem v-for="assignment in recentAssignments" :key="assignment.id" :title="assignment.asset_code" :subtitle="assignment.user_name" />
+              </VList>
+            </VCardText>
+          </VCard>
+        </VCol>
+      </VRow>
     </div>
   </MaterioLayout>
 </template>

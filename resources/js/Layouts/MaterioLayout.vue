@@ -8,6 +8,7 @@ import ConfirmDialog from '@/Components/App/ConfirmDialog.vue'
 
 <template>
   <VerticalNavLayout>
+    <!-- 👉 navbar -->
     <template #navbar="{ toggleVerticalOverlayNavActive }">
       <div class="d-flex h-100 align-center justify-space-between w-100">
         <div class="d-flex align-center cursor-pointer">
@@ -24,7 +25,12 @@ import ConfirmDialog from '@/Components/App/ConfirmDialog.vue'
       <NavItems />
     </template>
 
+    <!-- 👉 Halaman utama (content) -->
     <slot />
+
+    <!-- 👉 Footer dengan ConfirmDialog -->
+    <template #footer>
+      <ConfirmDialog />
+    </template>
   </VerticalNavLayout>
-  <ConfirmDialog />
 </template>
